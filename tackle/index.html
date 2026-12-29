@@ -9,11 +9,20 @@
 <meta property="og:description" content="Vos débats foot valent enfin des points. De 1 à 4 équipes, un seul téléphone, cinq jeux et le Tackle pour voler la réponse.">
 <meta property="og:image" content="https://lafamivy.com/tackle/img/icone.png">
 <meta name="theme-color" content="#050b24">
-<link rel="icon" href="img/icone.png">
+<link rel="icon" href="/tackle/img/icone.png">
+<link rel="alternate" hreflang="fr" href="https://lafamivy.com/tackle/">
+<link rel="alternate" hreflang="en" href="https://lafamivy.com/tackle/en/">
+<link rel="alternate" hreflang="pt" href="https://lafamivy.com/tackle/pt/">
+<!-- fr seulement -->
+<script>
+  // Le QR code et les liens arrivent ici : portugais et anglais selon la langue du téléphone, sauf si le visiteur a choisi « Français ».
+  if (!/[?&]l=fr/.test(location.search)) { var n = (navigator.language || "fr").slice(0, 2); if (n !== "fr") location.replace((n === "pt" ? "/tackle/pt/" : "/tackle/en/") + location.search); }
+</script>
+<!-- /fr seulement -->
 <style>
   /* TACKLE, charte Arena (1.4) : nuit de stade, vert menthe pour agir, bleu pour le Défi du jour. */
-  @font-face { font-family: "Arena"; font-weight: 600; src: url("img/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); font-display: swap; }
-  @font-face { font-family: "Arena"; font-weight: 800; font-style: italic; src: url("img/barlow-semi-condensed-latin-800-italic.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Arena"; font-weight: 600; src: url("/tackle/img/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Arena"; font-weight: 800; font-style: italic; src: url("/tackle/img/barlow-semi-condensed-latin-800-italic.woff2") format("woff2"); font-display: swap; }
   :root { --night: #050b24; --mint: #58ffb6; --royal: #2338dc; --ink: #04102a; --soft: #c3cdec; --line: rgba(111,168,255,.45);
     --slant: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -22,9 +31,11 @@
   h2, h3, .punch, .btn, .band { font-weight: 800; font-style: italic; line-height: 1.02; }
   .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding-inline: 20px; }
   .hero { position: relative; isolation: isolate; overflow: hidden; }
-  .hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: -1; aspect-ratio: 790 / 1011; background: linear-gradient(180deg, rgba(5,11,36,.45), transparent 20%), url("img/arena-joueur.webp") center top / cover no-repeat; -webkit-mask-image: linear-gradient(#000 58%, transparent 97%); mask-image: linear-gradient(#000 58%, transparent 97%); }
-  .hero .wrap { display: grid; gap: 18px; padding-block: 22px 44px; }
-  .logo img { display: block; width: min(250px, 62vw); height: auto; }
+  .hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: -1; aspect-ratio: 790 / 1011; background: linear-gradient(180deg, rgba(5,11,36,.45), transparent 20%), url("/tackle/img/arena-joueur.webp") center top / cover no-repeat; -webkit-mask-image: linear-gradient(#000 58%, transparent 97%); mask-image: linear-gradient(#000 58%, transparent 97%); }
+  .hero .wrap { position: relative; display: grid; gap: 18px; padding-block: 22px 44px; }
+  .langs { position: absolute; right: 20px; top: 24px; display: flex; gap: 4px; font-size: 16px; }
+  .langs a { padding: 8px; color: #fff; text-decoration: none; opacity: .8; } .langs a[aria-current] { opacity: 1; color: var(--mint); }
+  .logo img { display: block; width: min(250px, 50vw); height: auto; }
   .punch { margin-top: min(82vw, 400px); font-size: clamp(44px, 13vw, 84px); text-transform: uppercase; letter-spacing: -.015em; max-width: 11ch; text-shadow: 0 3px 18px rgba(5,11,36,.8); }
   .lede { max-width: 44ch; color: var(--soft); }
   .btns { display: grid; gap: 12px; max-width: 520px; }
@@ -44,18 +55,18 @@
   .games li { display: grid; gap: 2px; padding: 15px 0; border-bottom: 1px solid var(--line); }
   .games b { font-weight: 800; font-style: italic; font-size: 28px; line-height: 1.05; }
   .games span { color: var(--soft); }
-  .steal { background: linear-gradient(180deg, rgba(5,11,36,.35), rgba(5,11,36,.1) 40%, var(--night)), url("img/arena-stade.webp") center top / cover no-repeat; }
+  .steal { background: linear-gradient(180deg, rgba(5,11,36,.35), rgba(5,11,36,.1) 40%, var(--night)), url("/tackle/img/arena-stade.webp") center top / cover no-repeat; }
   .steal .wrap { display: grid; gap: 26px; }
   .steal .copy { display: grid; gap: 14px; }
   .steal p { max-width: 42ch; }
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .end { text-align: center; background: url("img/arena-foule.webp") center bottom / auto 210px repeat-x, radial-gradient(ellipse 70% 80% at 50% 80%, rgba(88,255,182,.34), transparent 70%); padding-bottom: 210px; }
+  .end { text-align: center; background: url("/tackle/img/arena-foule.webp") center bottom / auto 210px repeat-x, radial-gradient(ellipse 70% 80% at 50% 80%, rgba(88,255,182,.34), transparent 70%); padding-bottom: 210px; }
   .end .btns { margin: 22px auto 0; }
   footer { padding: 26px 0 34px; font-size: 16px; color: var(--soft); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: center; }
   footer a, footer span { padding: 6px 0; } footer a { color: inherit; }
   @media (min-width: 800px) {
-    .hero::before { left: auto; right: 0; width: min(56%, 860px); background: url("img/arena-joueur.webp") center top / cover no-repeat;
+    .hero::before { left: auto; right: 0; width: min(56%, 860px); background: url("/tackle/img/arena-joueur.webp") center top / cover no-repeat;
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(#000 62%, transparent 94%); mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(#000 62%, transparent 94%); -webkit-mask-composite: source-in; mask-composite: intersect; }
     .hero .wrap { padding-block: 34px 70px; min-height: 690px; align-content: center; }
     .punch { margin-top: 26px; }
@@ -71,7 +82,8 @@
 <main>
   <div class="hero">
     <div class="wrap">
-      <h1 class="logo"><img src="img/logo.svg" alt="TACKLE, le quiz foot entre potes" width="412" height="70"></h1>
+      <h1 class="logo"><img src="/tackle/img/logo.svg" alt="TACKLE, le quiz foot entre potes" width="412" height="70"></h1>
+      <nav class="langs" aria-label="Langue"><a href="/tackle/?l=fr" lang="fr" aria-current="page" aria-label="Français">FR</a><a href="/tackle/en/" lang="en" aria-label="English">EN</a><a href="/tackle/pt/" lang="pt" aria-label="Português">PT</a></nav>
       <p class="punch">Vos débats foot valent enfin des points.</p>
       <p class="lede">De 1 à 4 équipes, un seul téléphone. Trouve le joueur avant les autres. Et quand l'adversaire sèche, crie «&nbsp;Tackle&nbsp;!&nbsp;» pour lui voler la réponse.</p>
       <div class="btns">
@@ -89,7 +101,7 @@
         <h2>Défi du jour</h2>
         <p>5 joueurs à trouver, les mêmes pour tout le monde. Un seul essai par jour. Partage ton score sur 25 et vois si tes potes font mieux.</p>
       </div>
-      <img class="shot" src="img/ecran-defi.webp" alt="Écran du Défi du jour terminé : 22 points sur 25, 4 jours de suite" width="540" height="1169" loading="lazy">
+      <img class="shot" src="/tackle/img/ecran-defi.webp" alt="Écran du Défi du jour terminé : 22 points sur 25, 4 jours de suite" width="540" height="1169" loading="lazy">
     </div>
   </section>
 
@@ -113,8 +125,8 @@
         <p>Une équipe se trompe, passe ou laisse filer ses 30 secondes ? Les adversaires ont 5 secondes pour lui voler la réponse. S'ils se ratent, ce sont eux qui perdent les points.</p>
       </div>
       <div class="shots">
-        <img class="shot" src="img/ecran-carriere.webp" alt="Le jeu Carrière : trois clubs affichés sur des tickets" width="540" height="1169" loading="lazy">
-        <img class="shot" src="img/ecran-tackle.webp" alt="Réponse ratée : les adversaires ont 5 secondes pour tacler" width="540" height="1169" loading="lazy">
+        <img class="shot" src="/tackle/img/ecran-carriere.webp" alt="Le jeu Carrière : trois clubs affichés sur des tickets" width="540" height="1169" loading="lazy">
+        <img class="shot" src="/tackle/img/ecran-tackle.webp" alt="Réponse ratée : les adversaires ont 5 secondes pour tacler" width="540" height="1169" loading="lazy">
       </div>
     </div>
   </section>

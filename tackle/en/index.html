@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TACKLE — the football quiz for mates</title>
+<meta name="description" content="TACKLE, the football quiz to play in teams on one phone. A free Daily Challenge, five games and the Tackle to steal the answer. On the App Store and Google Play.">
+<meta property="og:title" content="TACKLE — the football quiz for mates">
+<meta property="og:description" content="Your football debates finally score points. 1 to 4 teams, one phone, five games and the Tackle to steal the answer.">
+<meta property="og:image" content="https://lafamivy.com/tackle/img/icone.png">
+<meta name="theme-color" content="#050b24">
+<link rel="icon" href="/tackle/img/icone.png">
+<link rel="alternate" hreflang="fr" href="https://lafamivy.com/tackle/">
+<link rel="alternate" hreflang="en" href="https://lafamivy.com/tackle/en/">
+<link rel="alternate" hreflang="pt" href="https://lafamivy.com/tackle/pt/">
+<style>
+  /* TACKLE, charte Arena (1.4) : nuit de stade, vert menthe pour agir, bleu pour le Défi du jour. */
+  @font-face { font-family: "Arena"; font-weight: 600; src: url("/tackle/img/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Arena"; font-weight: 800; font-style: italic; src: url("/tackle/img/barlow-semi-condensed-latin-800-italic.woff2") format("woff2"); font-display: swap; }
+  :root { --night: #050b24; --mint: #58ffb6; --royal: #2338dc; --ink: #04102a; --soft: #c3cdec; --line: rgba(111,168,255,.45);
+    --slant: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--night); color: #fff; font: 600 19px/1.45 "Arena", "Arial Narrow", system-ui, sans-serif; }
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+  h2, h3, .punch, .btn, .band { font-weight: 800; font-style: italic; line-height: 1.02; }
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding-inline: 20px; }
+  .hero { position: relative; isolation: isolate; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: -1; aspect-ratio: 790 / 1011; background: linear-gradient(180deg, rgba(5,11,36,.45), transparent 20%), url("/tackle/img/arena-joueur.webp") center top / cover no-repeat; -webkit-mask-image: linear-gradient(#000 58%, transparent 97%); mask-image: linear-gradient(#000 58%, transparent 97%); }
+  .hero .wrap { position: relative; display: grid; gap: 18px; padding-block: 22px 44px; }
+  .langs { position: absolute; right: 20px; top: 24px; display: flex; gap: 4px; font-size: 16px; }
+  .langs a { padding: 8px; color: #fff; text-decoration: none; opacity: .8; } .langs a[aria-current] { opacity: 1; color: var(--mint); }
+  .logo img { display: block; width: min(250px, 50vw); height: auto; }
+  .punch { margin-top: min(82vw, 400px); font-size: clamp(44px, 13vw, 84px); text-transform: uppercase; letter-spacing: -.015em; max-width: 11ch; text-shadow: 0 3px 18px rgba(5,11,36,.8); }
+  .lede { max-width: 44ch; color: var(--soft); }
+  .btns { display: grid; gap: 12px; max-width: 520px; }
+  .btn { display: grid; place-items: center; min-height: 66px; padding: 8px 28px; clip-path: var(--slant); background: var(--mint); color: var(--ink); font-size: clamp(25px, 7vw, 31px); text-transform: uppercase; text-decoration: none; text-align: center; }
+  .btn:active { filter: brightness(.9); }
+  .link { color: #fff; font-size: 19px; text-underline-offset: 4px; padding: 10px 0; }
+  .small { font-size: 16px; color: var(--soft); }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  section { padding-block: 40px; }
+  h2 { font-size: clamp(36px, 10vw, 60px); text-transform: uppercase; letter-spacing: -.01em; }
+  .daily { background: linear-gradient(100deg, #2a40ea, #1a2bb8); }
+  .daily .wrap { display: grid; gap: 24px; justify-items: start; }
+  .daily p { max-width: 42ch; color: #e6ebff; }
+  .daily .copy { display: grid; gap: 14px; }
+  .shot { display: block; width: 100%; max-width: 270px; justify-self: center; height: auto; border-radius: 26px; border: 5px solid #10183d; }
+  .games { list-style: none; display: grid; margin-top: 22px; border-top: 1px solid var(--line); }
+  .games li { display: grid; gap: 2px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .games b { font-weight: 800; font-style: italic; font-size: 28px; line-height: 1.05; }
+  .games span { color: var(--soft); }
+  .steal { background: linear-gradient(180deg, rgba(5,11,36,.35), rgba(5,11,36,.1) 40%, var(--night)), url("/tackle/img/arena-stade.webp") center top / cover no-repeat; }
+  .steal .wrap { display: grid; gap: 26px; }
+  .steal .copy { display: grid; gap: 14px; }
+  .steal p { max-width: 42ch; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .end { text-align: center; background: url("/tackle/img/arena-foule.webp") center bottom / auto 210px repeat-x, radial-gradient(ellipse 70% 80% at 50% 80%, rgba(88,255,182,.34), transparent 70%); padding-bottom: 210px; }
+  .end .btns { margin: 22px auto 0; }
+  footer { padding: 26px 0 34px; font-size: 16px; color: var(--soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: center; }
+  footer a, footer span { padding: 6px 0; } footer a { color: inherit; }
+  @media (min-width: 800px) {
+    .hero::before { left: auto; right: 0; width: min(56%, 860px); background: url("/tackle/img/arena-joueur.webp") center top / cover no-repeat;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(#000 62%, transparent 94%); mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(#000 62%, transparent 94%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+    .hero .wrap { padding-block: 34px 70px; min-height: 690px; align-content: center; }
+    .punch { margin-top: 26px; }
+    .btns { grid-template-columns: 1fr 1fr; max-width: 640px; } .btn { font-size: 26px; }
+    .daily .wrap, .steal .wrap { grid-template-columns: 1fr auto; align-items: center; }
+    section { padding-block: 64px; } .end { padding-bottom: 250px; }
+    .shots { grid-template-columns: repeat(2, clamp(180px, 22vw, 250px)); }
+    .games li { grid-template-columns: 260px 1fr; align-items: baseline; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1 class="logo"><img src="/tackle/img/logo.svg" alt="TACKLE, the football quiz for mates" width="412" height="70"></h1>
+      <nav class="langs" aria-label="Language"><a href="/tackle/?l=fr" lang="fr" aria-label="Français">FR</a><a href="/tackle/en/" lang="en" aria-current="page" aria-label="English">EN</a><a href="/tackle/pt/" lang="pt" aria-label="Português">PT</a></nav>
+      <p class="punch">Your football debates finally score points.</p>
+      <p class="lede">1 to 4 teams, one phone. Find the player before the others do. And when your opponents are stuck, shout “Tackle!” to steal their answer.</p>
+      <div class="btns">
+        <a class="btn" href="https://apps.apple.com/app/tackle/id6823595534">App Store</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.lafamivy.tackle">Google Play</a>
+      </div>
+      <p class="small">Free: the Daily Challenge and 2 games a day. Optional purchases for unlimited play.</p>
+      <p><a class="link" href="https://dacloccortexa.github.io/game-project/">Play in your browser</a></p>
+    </div>
+  </div>
+
+  <section class="daily">
+    <div class="wrap">
+      <div class="copy">
+        <h2>Daily Challenge</h2>
+        <p>5 players to find, the same for everyone. One try a day. Share your score out of 25 and see if your mates can beat it.</p>
+      </div>
+      <img class="shot" src="/tackle/img/ecran-defi-en.webp" alt="Daily Challenge finished: 22 points out of 25, 4 days in a row" width="540" height="1169" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Five games</h2>
+      <ul class="games">
+        <li><b>Career</b><span>His clubs, one by one. Find the player.</span></li>
+        <li><b>Who Am I?</b><span>Up to five clues, from hardest to easiest.</span></li>
+        <li><b>The Match</b><span>A competition, a score. Which teams played?</span></li>
+        <li><b>Higher or Lower</b><span>More goals or fewer goals than the last one?</span></li>
+        <li><b>True or False</b><span>Bank your points, or keep going and risk losing them all.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="steal">
+    <div class="wrap">
+      <div class="copy">
+        <h2>Shout “Tackle!”</h2>
+        <p>A team gets it wrong, passes or lets its 30 seconds run out? The others have 5 seconds to steal the answer. If they miss, they lose the points.</p>
+      </div>
+      <div class="shots">
+        <img class="shot" src="/tackle/img/ecran-carriere-en.webp" alt="The Career game: three clubs shown on tickets" width="540" height="1169" loading="lazy">
+        <img class="shot" src="/tackle/img/ecran-tackle-en.webp" alt="Wrong answer: opponents have 5 seconds to tackle" width="540" height="1169" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2>Your turn</h2>
+      <div class="btns">
+        <a class="btn" href="https://apps.apple.com/app/tackle/id6823595534">App Store</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.lafamivy.tackle">Google Play</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>A game by <a href="/">La Famivy</a></span><a href="/support/#english">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></footer>
+</body>
+</html>
